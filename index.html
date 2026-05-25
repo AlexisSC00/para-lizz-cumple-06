@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños Lizz 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    min-height:100vh;
+    font-family:'Quicksand',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #ff9ec1, #ffc2d6);
+    position:relative;
+    overflow-x:hidden;
+}
+
+.fondo {
+    position:fixed;
+    inset:0;
+    background: radial-gradient(circle at center, #ffe4f0 0%, #ffb6c1 100%);
+    z-index:-5;
+}
+
+/* Confeti */
+.confeti {
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:2;
+}
+.confeti span {
+    position:absolute;
+    top:-100px;
+    animation:caer linear infinite;
+}
+@keyframes caer {
+    0% { transform:translateY(-100px) rotate(0deg); }
+    100% { transform:translateY(120vh) rotate(720deg); }
+}
+
+/* Contenedor */
+.contenedor {
+    width:430px;
+    background:white;
+    border-radius:35px;
+    padding:35px 30px;
+    text-align:center;
+    position:relative;
+    z-index:5;
+    box-shadow: 0 15px 50px rgba(255, 100, 150, 0.35);
+    border:8px solid #ffe4f0;
+}
+
+h1 {
+    font-family:'Fredoka',cursive;
+    color:#ff4d94;
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.para {
+    font-size:1.5rem;
+    color:#d4628a;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+/* TORTA MEJORADA */
+.torta {
+    width: 280px;
+    height: 260px;
+    margin: 20px auto;
+    position: relative;
+    animation: flotar 3s infinite ease-in-out;
+}
+
+.cake-base {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 230px;
+    height: 95px;
+    background: linear-gradient(#ff6b9d, #e83e7c);
+    border-radius: 25px 25px 15px 15px;
+    box-shadow: 0 15px 20px rgba(0,0,0,0.25);
+}
+
+.cake-layer1 {
+    position: absolute;
+    bottom: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 45px;
+    background: linear-gradient(#ff8fb1, #ff6b9d);
+    border-radius: 15px 15px 8px 8px;
+}
+
+.cake-layer2 {
+    position: absolute;
+    bottom: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 170px;
+    height: 38px;
+    background: linear-gradient(#ff9ec1, #ff79b5);
+    border-radius: 12px 12px 8px 8px;
+}
+
+.cherry {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 55px;
+    z-index: 10;
+    filter: drop-shadow(0 5px 8px rgba(0,0,0,0.3));
+}
+
+.name {
+    position: absolute;
+    top: -65px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Fredoka', cursive;
+    font-size: 32px;
+    color: #ff4d94;
+    text-shadow: 0 3px 8px rgba(255,77,148,0.4);
+    font-weight: bold;
+    z-index: 15;
+}
+
+@keyframes flotar {
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-20px); }
+}
+
+/* Botón y sorpresa */
+.boton {
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(45deg,#ff4d94,#ff79b5);
+    color:white;
+    font-size:1.2rem;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(255,77,148,0.4);
+}
+.boton:hover { transform:scale(1.05); }
+
+.sorpresa {
+    margin-top:25px;
+    background:#fff0f7;
+    border-radius:25px;
+    padding:20px;
+    border:3px dashed #ff9ec1;
+    display:none;
+}
+</style>
+</head>
+<body>
+
+<div class="fondo"></div>
+<div class="confeti" id="confeti"></div>
+
+<div class="contenedor">
+    <h1>¡Feliz Cumpleaños! 🎉</h1>
+    <div class="para">✨ Para: Lizz ✨</div>
+    
+    <!-- Torta Mejorada -->
+    <div class="torta">
+        <div class="name">Lizz</div>
+        <div class="cake-layer2"></div>
+        <div class="cake-layer1"></div>
+        <div class="cake-base"></div>
+        <div class="cherry">🎂</div>
+    </div>
+    
+    <button class="boton" id="boton">
+        ¡A celebrar, Lizz! 🎊
+    </button>
+
+    <div class="sorpresa" id="sorpresa">
+        <p><b>¡Feliz cumpleaños, Lizz!</b></p>
+        <p>Ya oficialmente estás entrando a la etapa donde te emocionas por dormir temprano 😭✨</p>
+        <p>Espero que tus 19 vengan con muchísima felicidad, momentos épicos, cero estrés y que nunca se te queme la torta 🎂</p>
+        <p>Sigue siendo igual de divertida, caótica y random JAJA 💖</p>
+        <p>Y recuerda: los 19 son peligrosos... porque ya no eres adolescente chiquita pero tampoco adulta funcional 💀</p>
+        
+        <div style="margin-top:20px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <img src="https://media.tenor.com/7SWeH6M7m0IAAAAj/capybara-dance.gif" width="100">
+            <img src="https://media.tenor.com/Ix4mH6WbK0kAAAAj/bubu-dudu.gif" width="100">
+            <img src="https://media.tenor.com/2Yf8Xv7Xf_8AAAAj/happy-dog.gif" width="100">
+        </div>
+    </div>
+</div>
+
+<script>
+// Botón
+document.getElementById("boton").addEventListener("click", function() {
+    const sorpresa = document.getElementById("sorpresa");
+    if (sorpresa.style.display === "block") {
+        sorpresa.style.display = "none";
+        this.innerHTML = "¡A celebrar, Lizz! 🎊";
+    } else {
+        sorpresa.style.display = "block";
+        this.innerHTML = "Cerrar mensaje 💖";
+    }
+});
+
+// Confeti
+const confeti = document.getElementById("confeti");
+for(let i = 0; i < 140; i++) {
+    const span = document.createElement("span");
+    span.style.left = Math.random() * 100 + "vw";
+    span.style.animationDuration = (Math.random() * 4 + 3) + "s";
+    span.style.background = `hsl(${Math.random()*360}, 100%, 65%)`;
+    span.style.width = (Math.random() * 12 + 8) + "px";
+    span.style.height = (Math.random() * 22 + 12) + "px";
+    confeti.appendChild(span);
+}
+</script>
+
+<!-- Música -->
+<iframe width="0" height="0" 
+src="https://www.youtube.com/embed/UqyT8IEBkvY?autoplay=1&loop=1&playlist=UqyT8IEBkvY" 
+allow="autoplay" frameborder="0"></iframe>
+
+</body>
+</html>
